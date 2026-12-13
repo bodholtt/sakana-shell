@@ -28,6 +28,9 @@
           name = "quickshell-wrapped";
           paths = [ pkgs.quickshell ];
           nativeBuildInputs = [ pkgs.makeWrapper ];
+          meta = (pkgs.quickshell.meta or { }) // {
+            mainProgram = "quickshell";
+          };
           postBuild = ''
             wrapProgram $out/bin/quickshell \
               --set QT_NO_XDG_DESKTOP_PORTAL 1 \
