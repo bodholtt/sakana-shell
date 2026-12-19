@@ -54,7 +54,7 @@ Rectangle {
         onClicked: {
             Quickshell.execDetached([
                 "sh", "-c",
-                "pkill -f 'volume-mixer-popup' || ghostty --class=volume-mixer-popup --title='volume mixer' --gtk-single-instance=false -e wiremix --mouse"
+                "pgrep -a ghostty | grep -q 'volume-mixer-popup' && pkill -f 'volume-mixer-popup' || ghostty --class=volume-mixer-popup --title='volume mixer' --gtk-single-instance=false -e wiremix --mouse"
             ])
         }
     }

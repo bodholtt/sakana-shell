@@ -33,7 +33,7 @@ Rectangle {
         onClicked: {
             Quickshell.execDetached([
                 "sh", "-c",
-                "pkill -f 'wallpaper-popup' || ghostty --class=wallpaper-popup --title=wallpaper --gtk-single-instance=false -e awtwall"
+                "pgrep -a ghostty | grep -q 'wallpaper-popup' && pkill -f 'wallpaper-popup' || ghostty --class=wallpaper-popup --title=wallpaper --gtk-single-instance=false -e awtwall"
             ])
         }
     }

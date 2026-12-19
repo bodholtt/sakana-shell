@@ -33,7 +33,7 @@ Rectangle {
         onClicked: {
             Quickshell.execDetached([
                 "sh", "-c",
-                "pkill -f 'bluetooth-popup' || ghostty --class=bluetooth-popup --title=bluetooth --gtk-single-instance=false -e bluetuith --no-warning"
+                "pgrep -a ghostty | grep -q 'bluetooth-popup' && pkill -f 'bluetooth-popup' || ghostty --class=bluetooth-popup --title=bluetooth --gtk-single-instance=false -e bluetuith --no-warning"
             ]);
         }
     }
