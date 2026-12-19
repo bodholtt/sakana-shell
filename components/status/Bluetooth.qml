@@ -32,9 +32,9 @@ Rectangle {
         cursorShape: Qt.PointingHandCursor
         onClicked: {
             Quickshell.execDetached([
-                "sh", "-c", 
-                "pgrep -a foot | grep -q 'bluetooth-popup' && pkill -f 'bluetooth-popup' || foot -T 'bluetooth' --app-id=bluetooth-popup bluetuith --no-warning"
-            ])
+                "sh", "-c",
+                "pkill -f 'bluetooth-popup' || ghostty --class=bluetooth-popup --title=bluetooth --gtk-single-instance=false -e bluetuith --no-warning"
+            ]);
         }
     }
 }

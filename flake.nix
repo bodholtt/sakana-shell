@@ -18,7 +18,7 @@
         pkgs.getent
         pkgs.inetutils
         pkgs.xdg-utils
-        pkgs.foot
+        pkgs.ghostty
         pkgs.libnotify
       ];
 

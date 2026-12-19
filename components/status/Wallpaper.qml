@@ -32,8 +32,8 @@ Rectangle {
         cursorShape: Qt.PointingHandCursor
         onClicked: {
             Quickshell.execDetached([
-                "sh", "-c", 
-                "pgrep -a foot | grep -q 'wallpaper-popup' && pkill -f 'wallpaper-popup' || foot -T 'wallpaper' --app-id=wallpaper-popup awtwall"
+                "sh", "-c",
+                "pkill -f 'wallpaper-popup' || ghostty --class=wallpaper-popup --title=wallpaper --gtk-single-instance=false -e awtwall"
             ])
         }
     }
